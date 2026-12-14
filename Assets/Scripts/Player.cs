@@ -1,12 +1,19 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Player : MonoBehaviour
 {
+    public GameObject ScreenEnd;
+    public int MenuScene;
     public Vector2 pastPosition;
     public float velocity;
     public static Player instance;
     public float speedFoward;
     public float coins;
+    public float powerspeed = 1f;
+
+    public float imortal = 0;
+    public Rigidbody rb;
     void Start()
     {
 
@@ -20,7 +27,7 @@ public class Player : MonoBehaviour
     }
     void Update()
     {
-        transform.Translate(transform.forward * speedFoward * Time.deltaTime * coins);
+        transform.Translate(transform.forward * speedFoward * Time.deltaTime * coins * powerspeed);
         if (Input.GetMouseButton(0))
         {
             Move(Input.mousePosition.x - pastPosition.x);
@@ -38,6 +45,15 @@ public class Player : MonoBehaviour
     }
     public void Kill()
     {
-        Destroy(gameObject);
+        if (imortal == 0)
+        {
+            ScreenEnd.SetActive(true);
+            Invoke("Menu", 2f);
+        }
     }
+    private void Menu()
+    {
+        SceneManager.LoadScene(MenuScene);
+    }
+
 }

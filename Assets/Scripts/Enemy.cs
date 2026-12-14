@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class Enemy : MonoBehaviour
 {
@@ -9,16 +8,6 @@ public class Enemy : MonoBehaviour
     private void OnTriggerEnter(Collider colision)
     {
         if (colision.transform.CompareTag(CompareTag)) { }
-        ScreenEnd.SetActive(true);
-        Invoke("Menu", 2f);
-    }
-    protected virtual void OnCollect()
-    {
-        Debug.Log("Player morto");
         Player.instance.Kill();
-    }
-    private void Menu()
-    {
-        SceneManager.LoadScene(MenuScene);
     }
 }
